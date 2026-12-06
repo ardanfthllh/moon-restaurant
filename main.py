@@ -30,6 +30,9 @@ def main() -> None:
     # A real critic's voice: a dish, the room, the bill, and a verdict.
     assert "dish" in text and "bill" in text, "entry needs dish and bill"
     assert "book again" in text, "entry needs a recommendation"
+    # One tight sentence: ends on a full stop, no stray double spaces.
+    assert text.endswith("."), "entry must end with a full stop"
+    assert "  " not in text, "entry must not contain double spaces"
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(text)
     print(f"Wrote {len(text)} chars to /output/entry.txt")
